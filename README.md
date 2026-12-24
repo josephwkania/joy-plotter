@@ -16,7 +16,9 @@ Needs Python 3.11 or newer.
 
 `joy-plotter -f example_h5s/cand_tstart_59014.453037564723_tcand_492.0310000_dm_58.26260_snr_147.73700.h5 -z 3`
 
-![Output of the above command](docs/example.png)
+| Before: cleaned dynamic spectrum | After: `joy-plotter` |
+| --- | --- |
+| ![Heatmap of the cleaned dynamic spectrum](docs/input.png) | ![Output of the above command](docs/example.png) |
 
 `joy-plotter -f example_h5s/cand_tstart_59048.035549138796_tcand_439.4510000_dm_23.11940_snr_28.39410.h5 --digital`
 
