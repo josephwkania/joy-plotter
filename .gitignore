@@ -25,3 +25,8 @@ var/
 .installed.cfg
 *.egg
 
+
+# Tests and linting
+.coverage
+.pytest_cache/
+.ruff_cache/
