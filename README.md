@@ -30,7 +30,7 @@ From Python:
 ```python
 from joy_plotter import joy_plot, load_candidate, prepare
 
-fig = joy_plot(prepare(load_candidate("cand.h5"))[::-1], z_frac=3)
+fig = joy_plot(prepare(load_candidate("cand.h5")), z_frac=3)
 fig.savefig("cand.png", dpi=400)
 ```
 

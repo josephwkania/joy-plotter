@@ -15,5 +15,5 @@ def freq_time():
 def cand_file(tmp_path, freq_time):
     path = tmp_path / "cand_tstart_59014.45_snr_147.73700.h5"
     with h5py.File(path, "w") as f:
-        f["data_freq_time"] = freq_time[::-1].T
+        f["data_freq_time"] = freq_time.T
     return path

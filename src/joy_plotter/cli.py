@@ -83,7 +83,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         freq_time = prepare(load_candidate(args.file), smooth=args.smooth)
     except (OSError, ValueError) as err:
         parser.error(str(err))
-    if not args.flip:
+    if args.flip:
         freq_time = freq_time[::-1]
 
     fig = joy_plot(

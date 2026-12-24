@@ -9,11 +9,6 @@ BACKGROUND = "black"
 MARGIN = 0.05
 
 
-def _steps(x: np.ndarray, z: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Hold each value until the next sample."""
-    return np.repeat(x, 2)[1:], np.repeat(z, 2)[:-1]
-
-
 def _segments(x: np.ndarray, y: np.ndarray) -> np.ndarray:
     """Split a line into (n - 1, 2, 2) segments, so each can be styled."""
     points = np.column_stack([x, y])
@@ -49,7 +44,11 @@ def joy_plot(
     scale = 1 / peak if peak > 0 else 0.0
     cmap = colormaps["binary_r"]
 
-    heights = rows[:, None] + z_frac * freq_time[rows]
+    x, z = np.arange(n_samples), freq_time[rows]
+    if digital:  # hold each value until the next sample
+        x, z = np.repeat(x, 2)[1:], np.repeat(z, 2, axis=1)[:, :-1]
+    heights = rows[:, None] + z_frac * z
+    levels = z[:, :-1] * scale
     bottom, top = heights.min(), heights.max()
 
     fig = Figure(figsize=(5, 5), facecolor=BACKGROUND)
@@ -57,17 +56,13 @@ def joy_plot(
     ax.set_axis_off()
 
     # Start at the back (top), so that nearer lines are drawn over farther ones
-    for order, (row, height) in enumerate(
-        zip(rows[::-1], heights[::-1], strict=True), start=1
+    for order, (height, level) in enumerate(
+        zip(heights[::-1], levels[::-1], strict=True), start=1
     ):
-        x, z = np.arange(n_samples), freq_time[row]
-        if digital:
-            (x, z), height = _steps(x, z), _steps(x, height)[1]
         if fill:
             ax.fill_between(
                 x, height, bottom, color=BACKGROUND, linewidth=0, zorder=order
             )
-        level = z[:-1] * scale
         ax.add_collection(
             LineCollection(
                 _segments(x, height),

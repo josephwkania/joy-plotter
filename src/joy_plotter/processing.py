@@ -16,7 +16,7 @@ def load_candidate(path: str | Path) -> np.ndarray:
         path: .h5 file with a (time, frequency) ``data_freq_time`` dataset
 
     Returns:
-        Dynamic spectrum with shape (frequency, time), channel order reversed
+        Dynamic spectrum with shape (frequency, time), channels in file order
     """
     # Locking fails on some network filesystems, and we only read.
     with h5py.File(path, "r", locking=False) as cand:
@@ -25,7 +25,7 @@ def load_candidate(path: str | Path) -> np.ndarray:
         freq_time = cand["data_freq_time"][()]
     if freq_time.ndim != 2:
         raise ValueError(f"data_freq_time must be 2D, got shape {freq_time.shape}")
-    return freq_time[:, ::-1].T
+    return freq_time.T
 
 
 def smad(freq_time: np.ndarray, sigma: float = 3, clip: bool = True) -> np.ndarray:
