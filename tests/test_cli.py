@@ -43,6 +43,13 @@ def test_bad_arguments_exit_cleanly(cand_file, extra):
     assert err.value.code == 2
 
 
+def test_help_shows_no_default_for_no_fill():
+    text = cli.build_parser().format_help()
+    no_fill = text.split("--no-fill")[-1]
+    assert "default" not in no_fill
+    assert "(default: 7)" in text
+
+
 def test_module_entry_point():
     subprocess.run([sys.executable, "-m", "joy_plotter", "--version"], check=True)
 

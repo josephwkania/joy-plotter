@@ -18,11 +18,20 @@ def smooth_window(value: str) -> int:
     return window
 
 
+class HelpFormatter(argparse.ArgumentDefaultsHelpFormatter):
+    """Show defaults, except for flags that switch something off."""
+
+    def _get_help_string(self, action: argparse.Action) -> str | None:
+        if action.const is False:
+            return action.help
+        return super()._get_help_string(action)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="joy-plotter",
         description="Plot pulse dynamic spectra as lines.",
-        formatter_class=argparse.ArgumentDefaultsHelpFormatter,
+        formatter_class=HelpFormatter,
     )
     parser.add_argument("--version", action="version", version=__version__)
     parser.add_argument(
